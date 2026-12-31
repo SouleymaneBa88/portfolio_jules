@@ -13,7 +13,7 @@ Adaptation : il s'adapte facilement aux nouvelles technologies comme aux nouveau
 Depuis 2024 : licence en développement web et mobile à l'Université Cheikh Hamidou Kane, en cours.
 2025 à 2026 : CPS développement web, mobile et IA chez Simplon Sénégal, promotion 9.
 2025 à 2026 : fondateur et développeur full stack de Mimosy.
-2025 à 2026 : CPS IBM en intelligence artificielle sur Coursera, en cours.`,
+2025 à 2026 : CPS IBM en intelligence artificielle sur Coursera, terminé. La licence est sa seule formation en cours.`,
 
   Compétences: `
 Front-end : React, Vue.js 3, JavaScript (ES6+), Tailwind CSS.

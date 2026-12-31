@@ -4,7 +4,7 @@ import photoTravail from '../assets/photo-travail.jpg'
 export const stats = [
   { value: '4', label: 'projets en ligne' },
   { value: '3', label: 'agents IA dans Mimosy' },
-  { value: '2', label: 'formations en cours' },
+  { value: '1', label: 'formation en cours' },
 ]
 
 export const photos = {
@@ -42,12 +42,6 @@ export const journey = [
     text: 'Un bac littéraire, avant de choisir le développement.',
   },
   {
-    date: 'Depuis 2024',
-    place: 'Université Cheikh Hamidou Kane',
-    title: 'Licence en développement web et mobile',
-    text: 'Formation universitaire, toujours en cours.',
-  },
-  {
     date: '2025 à 2026',
     place: 'Simplon Sénégal',
     title: 'CPS développement web, mobile et IA',
@@ -60,10 +54,16 @@ export const journey = [
     text: 'Je construis la plateforme de bout en bout : interface Vue.js, API Django, messagerie en temps réel, paiement et agents IA.',
   },
   {
-    date: 'Aujourd’hui',
+    date: '2025 à 2026',
     place: 'Coursera',
     title: 'CPS IBM en intelligence artificielle',
-    text: 'Je renforce mes bases en IA pour mieux l’intégrer aux applications que je développe.',
+    text: 'Formation terminée. J’y ai renforcé mes bases en IA pour mieux l’intégrer aux applications que je développe.',
+  },
+  {
+    date: 'Depuis 2024',
+    place: 'Université Cheikh Hamidou Kane',
+    title: 'Licence en développement web et mobile',
+    text: 'Formation universitaire, toujours en cours.',
     current: true,
   },
 ]
