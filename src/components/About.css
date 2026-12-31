@@ -1,0 +1,173 @@
+.about {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 140px 48px 120px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 72px;
+}
+.about-intro {
+  position: sticky;
+  top: 120px;
+  flex: 1 1 360px;
+  align-self: flex-start;
+}
+.about-title {
+  font-size: 56px;
+  line-height: 1.02;
+  font-weight: 500;
+  letter-spacing: -1.5px;
+}
+.about-text {
+  margin-top: 24px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--mute);
+}
+.about-photo {
+  width: 100%;
+  margin-top: 32px;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  font-size: 12px;
+}
+img.about-photo {
+  object-position: 50% 32%;
+  box-sizing: border-box;
+}
+.about-cv {
+  height: 52px;
+  margin-top: 24px;
+  padding: 0 24px;
+  border-radius: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+}
+
+/* Frise */
+.journey {
+  position: relative;
+  flex: 999 1 520px;
+  min-width: 0;
+  padding-left: 56px;
+}
+.journey-line {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 15px;
+  width: 2px;
+  background: var(--line);
+}
+.journey-progress {
+  bottom: auto;
+  height: 72%;
+  background: var(--acc);
+}
+.journey-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.step {
+  position: relative;
+}
+.step-dot {
+  position: absolute;
+  top: 30px;
+  left: -48px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--acc);
+  border-radius: 50%;
+  background: var(--bg);
+}
+.step-current .step-dot {
+  top: 28px;
+  left: -50px;
+  width: 18px;
+  height: 18px;
+  border: 0;
+  background: var(--acc);
+}
+.step-card {
+  padding: 28px 32px;
+  border-radius: 24px;
+}
+.step-current .step-card {
+  border-color: var(--acc);
+}
+.step-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--mute);
+}
+.step-title {
+  margin: 12px 0 8px;
+  font-size: 24px;
+  font-weight: 500;
+}
+.step-text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--mute);
+}
+.step-tags {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 14px;
+}
+.step-tags span {
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+}
+
+/* Une seule colonne : l'intro ne doit plus rester collée en haut. */
+@media (max-width: 1100px) {
+  .about-intro {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .about {
+    padding: 80px 24px 72px;
+    gap: 48px;
+  }
+  .about-intro,
+  .journey {
+    flex: 1 1 100%;
+  }
+  .about-title {
+    font-size: 42px;
+  }
+  .journey {
+    padding-left: 32px;
+  }
+  .journey-line {
+    left: 7px;
+  }
+  .step-dot {
+    left: -33px;
+  }
+  .step-current .step-dot {
+    left: -33px;
+  }
+  .step-card {
+    padding: 22px;
+  }
+  .step-title {
+    font-size: 21px;
+  }
+}

@@ -1,0 +1,147 @@
+.header-wrap {
+  position: sticky;
+  top: 16px;
+  z-index: 50;
+  padding: 0 24px;
+}
+.header {
+  box-sizing: border-box;
+  max-width: 1240px;
+  height: 76px;
+  margin: 16px auto 0;
+  padding: 0 10px 0 24px;
+  border-radius: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: var(--shadow);
+}
+/* Les marges négatives compensent le vide autour du dessin dans le fichier SVG. */
+.header-brand {
+  flex-shrink: 0;
+  width: 216px;
+  height: 60px;
+  overflow: hidden;
+}
+.header-brand svg {
+  display: block;
+  width: 234px;
+  height: 78px;
+  margin: -11px 0 0 -12px;
+}
+.header-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  font-size: 15px;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.theme-toggle {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--fg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.header-cta {
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 24px;
+  background: var(--fg);
+  color: var(--bg);
+  display: inline-flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 500;
+}
+.burger {
+  display: none;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fg);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.burger span {
+  width: 18px;
+  height: 1.6px;
+  background: var(--bg);
+}
+.mobile-menu {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .header-nav,
+  .header-cta {
+    display: none;
+  }
+  .burger {
+    display: flex;
+  }
+  .mobile-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 24px;
+    right: 24px;
+    padding: 12px 24px;
+    border: 1px solid var(--surface-border);
+    border-radius: 26px;
+    background: var(--bg-soft);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+  }
+  .mobile-menu a {
+    padding: 14px 0;
+    font-size: 18px;
+  }
+  .mobile-menu a + a {
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 640px) {
+  .header-wrap {
+    top: 14px;
+    padding: 0 14px;
+  }
+  .header {
+    height: 64px;
+    margin-top: 14px;
+    padding: 0 6px 0 18px;
+    border-radius: 32px;
+  }
+  .header-brand {
+    width: 176px;
+    height: 48px;
+  }
+  .header-brand svg {
+    width: 189px;
+    height: 63px;
+    margin: -9px 0 0 -9px;
+  }
+  .header-actions {
+    gap: 4px;
+  }
+  .theme-toggle {
+    border: 0;
+  }
+  .mobile-menu {
+    left: 14px;
+    right: 14px;
+  }
+}

@@ -1,0 +1,76 @@
+.griot-button-wrap {
+  position: sticky;
+  bottom: 24px;
+  z-index: 60;
+  height: 0;
+  padding: 0 24px;
+  display: flex;
+  justify-content: flex-end;
+}
+.griot-button {
+  height: 60px;
+  padding: 0 22px 0 18px;
+  border-radius: 30px;
+  transform: translateY(-64px);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  box-shadow: var(--shadow);
+}
+.griot-button-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--acc);
+  color: var(--on-acc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.griot-button-arrow {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .griot-button-wrap {
+    position: fixed;
+    left: 14px;
+    right: 14px;
+    bottom: 20px;
+    height: auto;
+    padding: 0;
+  }
+  .griot-button {
+    box-sizing: border-box;
+    width: 100%;
+    height: 64px;
+    padding: 0 8px 0 10px;
+    border-radius: 32px;
+    transform: none;
+  }
+  .griot-button-icon,
+  .griot-button-arrow {
+    width: 44px;
+    height: 44px;
+  }
+  .griot-button-icon svg {
+    width: 20px;
+    height: 18px;
+  }
+  .griot-button-label {
+    flex: 1;
+    font-weight: 400;
+    color: var(--mute);
+  }
+  .griot-button-arrow {
+    border-radius: 50%;
+    background: var(--fg);
+    color: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
