@@ -1,8 +1,9 @@
 import { connaissances } from './connaissances.js'
 
 const URL_GEMINI = 'https://generativelanguage.googleapis.com/v1beta/interactions'
-// Essayés dans l'ordre : si le premier est saturé, on passe au suivant.
+// Si un modèle est saturé, on passe au suivant, puis on refait un tour après une pause.
 const MODELES = ['gemini-3.5-flash-lite', 'gemini-3.8-flash']
+const PAUSES = [0, 1000]
 
 const LONGUEUR_QUESTION = 500
 const LONGUEUR_REPONSE = 1200
@@ -102,10 +103,13 @@ function appelerGemini(modele, messages, cle, signal) {
 export async function demanderAuGriot(messages, cle) {
   const signal = AbortSignal.timeout(25_000)
   let reponse
-  for (const modele of MODELES) {
-    reponse = await appelerGemini(modele, messages, cle, signal)
-    const sature = reponse.status === 429 || reponse.status >= 500
-    if (!sature) break
+  essais: for (const pause of PAUSES) {
+    await new Promise((suite) => setTimeout(suite, pause))
+    for (const modele of MODELES) {
+      reponse = await appelerGemini(modele, messages, cle, signal)
+      const sature = reponse.status === 429 || reponse.status >= 500
+      if (!sature) break essais
+    }
   }
   if (!reponse.ok) {
     const detail = await reponse.text()

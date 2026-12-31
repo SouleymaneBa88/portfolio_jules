@@ -57,7 +57,18 @@ test('réponse illisible ou panne : erreur 502', async () => {
   assert.equal((await demander(question('x'))).status, 502)
   simulerIA('', 429)
   assert.equal((await demander(question('x'))).status, 502)
-  assert.equal(appels.length, 2)
+  assert.equal(appels.length, 4)
+})
+
+test('panne passagère : le deuxième tour répond', async () => {
+  simulerIA('{"sujet":"souleymane","reponse":"Il utilise React.","sources":[]}')
+  const repondre = globalThis.fetch
+  let essai = 0
+  globalThis.fetch = (...args) =>
+    ++essai <= 2 ? Promise.resolve(new Response('', { status: 503 })) : repondre(...args)
+  const reponse = await demander(question('Sa stack ?'))
+  assert.equal(reponse.status, 200)
+  assert.equal(essai, 3)
 })
 
 test('un visiteur ne peut pas ajouter de consigne système', async () => {
