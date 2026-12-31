@@ -2,7 +2,7 @@ import photoProfil from '../assets/photo-profil.jpg'
 import photoTravail from '../assets/photo-travail.jpg'
 
 export const stats = [
-  { value: '3', label: 'projets en ligne' },
+  { value: '4', label: 'projets en ligne' },
   { value: '3', label: 'agents IA dans Mimosy' },
   { value: '2', label: 'formations en cours' },
 ]

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import PictureSlot from './PictureSlot'
-import { categories, mimosyAgents, projects } from '../data/projects'
+import { categories, clinicScreens, mimosyAgents, projects } from '../data/projects'
 import './Projects.css'
 
 const PAGE_SIZE = 6
@@ -48,6 +48,42 @@ function MimosyDetail() {
           </div>
         ))}
       </dl>
+    </div>
+  )
+}
+
+function Screens({ screens, type }) {
+  return (
+    <div className={`screens screens-${type}`}>
+      {screens.map((screen) => (
+        <figure key={screen.title}>
+          <img src={screen.image} alt={`Maquette : ${screen.title}`} loading="lazy" />
+          <figcaption>{screen.title}</figcaption>
+        </figure>
+      ))}
+    </div>
+  )
+}
+
+function ClinicDetail() {
+  return (
+    <div className="clinic">
+      <div className="clinic-intro">
+        <h3>La clinique en détail</h3>
+        <div>
+          <p>
+            Le patient choisit sa plage et réserve en ligne. Le thérapeute rédige ses notes et suit
+            les exercices. L’assistant répond aux questions pratiques, ne pose jamais de diagnostic
+            et renvoie vers le 911 en cas d’urgence.
+          </p>
+          <p>
+            Le site est en ligne. L’application mobile est en cours de développement : voici les
+            maquettes du projet.
+          </p>
+        </div>
+      </div>
+      <Screens screens={clinicScreens.web} type="web" />
+      <Screens screens={clinicScreens.mobile} type="mobile" />
     </div>
   )
 }
@@ -181,6 +217,7 @@ function Projects() {
       )}
 
       {showFeatured && <MimosyDetail />}
+      {showFeatured && <ClinicDetail />}
 
       {view === 'grid' ? (
         <div className="projects-grid">

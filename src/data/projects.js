@@ -1,4 +1,11 @@
 import captureAgriMeteo from '../assets/projet-agrimeteo.jpg'
+import mobileAccueil from '../assets/clinique-mobile-accueil.jpg'
+import mobileAssistant from '../assets/clinique-mobile-assistant.jpg'
+import mobileExercices from '../assets/clinique-mobile-exercices.jpg'
+import mobileSeance from '../assets/clinique-mobile-seance.jpg'
+import portailPatient from '../assets/clinique-portail.jpg'
+import espaceTherapeute from '../assets/clinique-therapeute.jpg'
+import captureClinique from '../assets/projet-clinique.jpg'
 import captureMimosy from '../assets/projet-mimosy.jpg'
 import captureSunuIdee from '../assets/projet-sunu-idee.jpg'
 
@@ -11,6 +18,15 @@ const list = [
     stack: 'Vue · Tailwind CSS · Django REST · PostgreSQL · Docker',
     url: 'https://mimosy-plateforme-front.vercel.app/',
     image: captureMimosy,
+    featured: true,
+  },
+  {
+    title: 'Clinique Physio Mont-Royal',
+    category: 'Full stack',
+    text: 'Réservation en ligne et portail patient pour une clinique de physiothérapie fictive de Montréal.',
+    stack: 'React · React Native · FastAPI · PostgreSQL · Stripe',
+    url: 'https://clinique-physio-tawny.vercel.app/',
+    image: captureClinique,
     featured: true,
   },
   {
@@ -51,6 +67,20 @@ export const mimosyAgents = [
     text: 'Il comprend le besoin par texte, voix ou photo et propose jusqu’à trois prestataires réels de la plateforme.',
   },
 ]
+
+// Maquettes présentées dans « La clinique en détail ».
+export const clinicScreens = {
+  web: [
+    { title: 'Portail du patient', image: portailPatient },
+    { title: 'Notes du thérapeute', image: espaceTherapeute },
+  ],
+  mobile: [
+    { title: 'Accueil', image: mobileAccueil },
+    { title: 'Programme du jour', image: mobileExercices },
+    { title: 'Séance guidée', image: mobileSeance },
+    { title: 'Assistant', image: mobileAssistant },
+  ],
+}
 
 export const projects = list.map((project, i) => ({
   ...project,

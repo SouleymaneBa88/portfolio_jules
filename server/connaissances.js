@@ -33,6 +33,9 @@ Les agents IA de Mimosy :
 - Mimo aide le client à décrire son besoin par texte, voix ou photo, puis propose jusqu'à trois prestataires réels de la plateforme.
 Ces agents utilisent Gemini. Ils parlent français, le wolof est en phase expérimentale. Si l'IA est en panne, des règles automatiques prennent le relais.
 Intérêt : le prestataire est guidé même s'il n'est pas à l'aise avec l'écrit, et l'équipe vérifie les profils plus vite.
+Clinique Physio Mont-Royal : réservation en ligne et portail patient pour une clinique de physiothérapie fictive de Montréal ; toutes les données sont fictives. Un serveur FastAPI et une base PostgreSQL avec pgvector alimentent le site React, l'application mobile React Native (Expo) et l'application de bureau .NET. Le site est en ligne ; les applications mobile et de bureau sont en cours de développement.
+Fonctions du site : réservation d'une plage, dépôt par Stripe en mode test, espace patient, notes cliniques chiffrées du thérapeute, administration.
+L'assistant de la clinique répond aux questions pratiques à partir d'une base de connaissances. Il ne pose pas de diagnostic et renvoie vers le 911 en cas d'urgence. Site : https://clinique-physio-tawny.vercel.app/
 AgriMétéo : carte interactive du Sénégal. On choisit une région pour voir la météo, un score de risque agricole sur 100 et son évolution sur les prochains jours. Vue, Chart.js, OpenWeatherMap. Site : https://agrimeteo.netlify.app/
 Sunu-Idée : boîte à idées anonyme où chaque membre d'une promotion propose une idée sans donner son nom, avec recherche et catégories. JavaScript, Tailwind CSS, Supabase. Site : https://sunu-idee-rouge.vercel.app/
 Suivi Idée : projet académique Simplon, gestion d'idées avec classification par IA (OpenRouter).`,

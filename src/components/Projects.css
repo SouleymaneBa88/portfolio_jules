@@ -81,7 +81,7 @@
   position: absolute;
   inset: 0;
 }
-.featured-card:nth-child(3n) {
+.featured-card:last-child:nth-child(odd) {
   flex-basis: 100%;
 }
 img.featured-picture {
@@ -173,6 +173,64 @@ img.featured-picture {
   margin: 0;
   font-size: 17px;
   line-height: 1.6;
+}
+
+/* La clinique en détail */
+.clinic {
+  margin: 88px 0 24px;
+}
+.clinic-intro {
+  margin-bottom: 40px;
+  display: grid;
+  grid-template-columns: 1fr 1.8fr;
+  gap: 64px;
+}
+.clinic h3 {
+  font-size: 34px;
+  line-height: 1.1;
+  font-weight: 500;
+}
+.clinic p {
+  font-size: 17px;
+  line-height: 1.6;
+}
+.clinic p + p {
+  margin-top: 12px;
+  color: var(--mute);
+}
+.screens {
+  display: grid;
+  gap: 24px;
+}
+.screens + .screens {
+  margin-top: 32px;
+}
+.screens-web {
+  grid-template-columns: repeat(2, 1fr);
+}
+.screens-mobile {
+  grid-template-columns: repeat(4, 1fr);
+}
+.screens figure {
+  margin: 0;
+}
+.screens img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+.screens-web img {
+  aspect-ratio: 1440 / 900;
+}
+.screens-mobile img {
+  aspect-ratio: 390 / 844;
+}
+.screens figcaption {
+  margin-top: 12px;
+  font-size: 15px;
+  color: var(--mute);
 }
 
 /* Vue en grille */
@@ -281,6 +339,10 @@ img.featured-picture {
 }
 
 @media (max-width: 900px) {
+  .clinic-intro {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
   .detail {
     grid-template-columns: 1fr;
     gap: 32px;
@@ -288,6 +350,15 @@ img.featured-picture {
 }
 
 @media (max-width: 640px) {
+  .screens {
+    gap: 20px 14px;
+  }
+  .screens-web {
+    grid-template-columns: 1fr;
+  }
+  .screens-mobile {
+    grid-template-columns: repeat(2, 1fr);
+  }
   .detail-agent {
     grid-template-columns: 1fr;
     gap: 10px;
