@@ -1,13 +1,14 @@
 import { useState } from 'react'
+import { Link } from 'react-router'
 import BrandLogo from './BrandLogo'
 import './Header.css'
 
 const links = [
-  { label: 'Parcours', href: '#parcours' },
-  { label: 'Compétences', href: '#competences' },
-  { label: 'Projets', href: '#projets' },
-  { label: 'Le Griot', href: '#griot' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Parcours', to: '/#parcours' },
+  { label: 'Compétences', to: '/#competences' },
+  { label: 'Projets', to: '/#projets' },
+  { label: 'Le Griot', to: '/#griot' },
+  { label: 'Contact', to: '#contact' },
 ]
 
 function ThemeIcon({ dark }) {
@@ -41,15 +42,15 @@ function Header({ theme, onToggleTheme }) {
   return (
     <div className="header-wrap">
       <header className="header surface">
-        <a className="header-brand" href="#top" aria-label="Souleymane BA, accueil">
+        <Link className="header-brand" to="/" aria-label="Souleymane BA, accueil">
           <BrandLogo variant={dark ? 'sombre' : 'clair'} />
-        </a>
+        </Link>
 
         <nav className="header-nav" aria-label="Principale">
           {links.map((link) => (
-            <a key={link.href} className="link" href={link.href}>
+            <Link key={link.to} className="link" to={link.to}>
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -62,9 +63,9 @@ function Header({ theme, onToggleTheme }) {
           >
             <ThemeIcon dark={dark} />
           </button>
-          <a href="#contact" className="header-cta btn">
+          <Link to="#contact" className="header-cta btn">
             Me contacter
-          </a>
+          </Link>
           <button
             type="button"
             className="burger"
@@ -81,9 +82,9 @@ function Header({ theme, onToggleTheme }) {
       {menuOpen && (
         <nav className="mobile-menu" aria-label="Menu mobile">
           {links.map((link) => (
-            <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>
+            <Link key={link.to} to={link.to} onClick={() => setMenuOpen(false)}>
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
       )}

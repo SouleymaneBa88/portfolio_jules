@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import KoraIcon from './KoraIcon'
 import './GriotButton.css'
 
@@ -5,7 +6,7 @@ import './GriotButton.css'
 function GriotButton() {
   return (
     <div className="griot-button-wrap">
-      <a href="#griot" className="griot-button surface" aria-label="Ouvrir le Griot, assistant IA">
+      <Link to="/#griot" className="griot-button surface" aria-label="Ouvrir le Griot, assistant IA">
         <span className="griot-button-icon">
           <KoraIcon width={18} height={16} accent="currentColor" animated />
         </span>
@@ -15,7 +16,7 @@ function GriotButton() {
         <span className="griot-button-arrow" aria-hidden="true">
           ↑
         </span>
-      </a>
+      </Link>
     </div>
   )
 }

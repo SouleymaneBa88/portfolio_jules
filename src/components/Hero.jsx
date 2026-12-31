@@ -1,4 +1,5 @@
 import KoraIcon from './KoraIcon'
+import { Link } from 'react-router'
 import PictureSlot from './PictureSlot'
 import symbole from '../assets/favicon.svg'
 import { photos, stats } from '../data/profile'
@@ -97,13 +98,13 @@ function Hero() {
           </p>
 
           <div className="hero-actions">
-            <a href="#projets" className="hero-cta btn">
+            <Link to="/#projets" className="hero-cta btn">
               Voir mes projets <span aria-hidden="true">↓</span>
-            </a>
-            <a href="#griot" className="hero-cta-griot surface btn">
+            </Link>
+            <Link to="/#griot" className="hero-cta-griot surface btn">
               <KoraIcon width={18} height={16} />
               Interroger mon IA
-            </a>
+            </Link>
           </div>
 
           <div className="hero-stats">

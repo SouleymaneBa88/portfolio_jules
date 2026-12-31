@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import BrandLogo from './BrandLogo'
 import { contact, socials } from '../data/profile'
 import './Contact.css'
@@ -44,7 +45,7 @@ function Contact({ theme }) {
           <div className="contact-foot">
             <span>© 2026 Souleymane BA</span>
             <span>Conçu et codé à Dakar</span>
-            <a href="#top">Retour en haut ↑</a>
+            <Link to="#top">Retour en haut ↑</Link>
           </div>
         </div>
       </div>

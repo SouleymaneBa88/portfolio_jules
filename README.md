@@ -6,7 +6,7 @@ Site : https://souleymaneba-kora.vercel.app
 
 ## Technologies
 
-- React 19 et Vite
+- React 19, React Router et Vite
 - CSS sans framework, thèmes clair et sombre
 - Fonction serveur Vercel et API Gemini pour le Griot
 
@@ -30,7 +30,8 @@ Sans clé, le site fonctionne et le Griot donne des réponses écrites d'avance 
 ## Organisation
 
 - `src/data` : textes, parcours, compétences et projets
-- `src/components` : sections de la page
+- `src/pages` : accueil, détail d'un projet et page introuvable
+- `src/components` : sections et éléments partagés
 - `server/connaissances.js` : tout ce que le Griot sait
 - `server/griot.js` : consignes, filtre des questions hors sujet et appel à Gemini
 - `api/griot.js` : point d'entrée de l'API

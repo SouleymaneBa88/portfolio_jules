@@ -1,17 +1,17 @@
-import { useState } from 'react'
-import PictureSlot from './PictureSlot'
-import { categories, clinicScreens, mimosyAgents, projects } from '../data/projects'
+import { Link, useSearchParams } from 'react-router'
+import { categories, projects } from '../data/projects'
 import './Projects.css'
 
-const PAGE_SIZE = 6
+const PAGE_SIZES = { grille: 2, liste: 6 }
+const DEFAULTS = { categorie: 'Tous', vue: 'grille', page: 1 }
 
 function FeaturedCard({ project }) {
   return (
-    <a href={project.url} className="featured-card tilt" target="_blank" rel="noreferrer">
-      <PictureSlot
+    <Link to={`/projets/${project.slug}`} className="featured-card tilt">
+      <img
         className="featured-picture"
         src={project.image}
-        label={`Capture d’écran de ${project.title}`}
+        alt={`Capture d’écran de ${project.title}`}
       />
       <div className="featured-caption surface">
         <div>
@@ -19,125 +19,78 @@ function FeaturedCard({ project }) {
           <p>{project.text}</p>
           <p className="featured-stack">{project.stack}</p>
         </div>
-        <span className="featured-arrow" aria-hidden="true">
-          ↗
-        </span>
+        <span className="more">Voir plus</span>
       </div>
-    </a>
-  )
-}
-
-function MimosyDetail() {
-  return (
-    <div className="detail">
-      <div>
-        <h3>Mimosy en détail</h3>
-        <p>
-          Beaucoup de bons artisans ne sont pas à l’aise avec les formulaires. J’ai donc conçu des
-          assistants IA qui les accompagnent, de l’inscription à l’entretien.
-        </p>
-      </div>
-      <dl>
-        {mimosyAgents.map((agent) => (
-          <div key={agent.name} className="detail-agent">
-            <dt>
-              {agent.name}
-              <span>{agent.role}</span>
-            </dt>
-            <dd>{agent.text}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  )
-}
-
-function Screens({ screens, type }) {
-  return (
-    <div className={`screens screens-${type}`}>
-      {screens.map((screen) => (
-        <figure key={screen.title}>
-          <img src={screen.image} alt={`Maquette : ${screen.title}`} loading="lazy" />
-          <figcaption>{screen.title}</figcaption>
-        </figure>
-      ))}
-    </div>
-  )
-}
-
-function ClinicDetail() {
-  return (
-    <div className="clinic">
-      <div className="clinic-intro">
-        <h3>La clinique en détail</h3>
-        <div>
-          <p>
-            Le patient choisit sa plage et réserve en ligne. Le thérapeute rédige ses notes et suit
-            les exercices. L’assistant répond aux questions pratiques, ne pose jamais de diagnostic
-            et renvoie vers le 911 en cas d’urgence.
-          </p>
-          <p>
-            Le site est en ligne. L’application mobile est en cours de développement : voici les
-            maquettes du projet.
-          </p>
-        </div>
-      </div>
-      <Screens screens={clinicScreens.web} type="web" />
-      <Screens screens={clinicScreens.mobile} type="mobile" />
-    </div>
-  )
-}
-
-function ProjectCard({ project }) {
-  return (
-    <a href={project.url} className="project-card tilt" target="_blank" rel="noreferrer">
-      <div className="project-visual">
-        {project.image ? (
-          <img src={project.image} alt={`Capture d’écran de ${project.title}`} loading="lazy" />
-        ) : (
-          <span className="project-number" aria-hidden="true">
-            {project.number}
-          </span>
-        )}
-      </div>
-      <div className="project-body">
-        <h3>{project.title}</h3>
-        <p className="project-text">{project.text}</p>
-        <p className="project-stack">{project.stack}</p>
-      </div>
-    </a>
+    </Link>
   )
 }
 
 function ProjectRow({ project }) {
   return (
-    <a href={project.url} className="project-row link" target="_blank" rel="noreferrer">
+    <Link to={`/projets/${project.slug}`} className="project-row link">
       <span className="row-number">{project.number}</span>
       <span className="row-title">{project.title}</span>
       <span className="row-text">{project.text}</span>
       <span className="row-category">{project.category}</span>
-      <span aria-hidden="true">↗</span>
-    </a>
+      <span className="more">Voir plus</span>
+    </Link>
+  )
+}
+
+function Pagination({ page, pageCount, onChange }) {
+  const pages = Array.from({ length: pageCount }, (_, i) => i + 1)
+
+  return (
+    <nav className="pagination" aria-label="Pages de projets">
+      <button
+        type="button"
+        aria-label="Page précédente"
+        disabled={page === 1}
+        onClick={() => onChange(page - 1)}
+      >
+        ←
+      </button>
+      {pages.map((number) => (
+        <button
+          key={number}
+          type="button"
+          aria-label={`Page ${number}`}
+          aria-current={number === page ? 'page' : undefined}
+          onClick={() => onChange(number)}
+        >
+          {number}
+        </button>
+      ))}
+      <button
+        type="button"
+        aria-label="Page suivante"
+        disabled={page === pageCount}
+        onClick={() => onChange(page + 1)}
+      >
+        →
+      </button>
+    </nav>
   )
 }
 
 function Projects() {
-  const [filter, setFilter] = useState('Tous')
-  const [view, setView] = useState('grid')
-  const [limit, setLimit] = useState(PAGE_SIZE)
+  // Filtre, vue et page sont dans l'adresse : le bouton Retour les retrouve.
+  const [params, setParams] = useSearchParams()
+  const filter = categories.includes(params.get('categorie')) ? params.get('categorie') : 'Tous'
+  const view = params.get('vue') === 'liste' ? 'liste' : 'grille'
 
   const filtered =
     filter === 'Tous' ? projects : projects.filter((project) => project.category === filter)
-  // Les vedettes ont leur grande carte ; la grille ne les répète pas.
-  const showFeatured = filter === 'Tous' && view === 'grid'
-  const featured = showFeatured ? filtered.filter((project) => project.featured) : []
-  const others = showFeatured ? filtered.filter((project) => !project.featured) : filtered
-  const shown = others.slice(0, limit)
-  const shownCount = featured.length + shown.length
+  const pageSize = PAGE_SIZES[view]
+  const pageCount = Math.ceil(filtered.length / pageSize)
+  const page = Math.min(Math.max(Math.trunc(Number(params.get('page'))) || 1, 1), pageCount)
+  const first = (page - 1) * pageSize
+  const shown = filtered.slice(first, first + pageSize)
 
-  function pickFilter(category) {
-    setFilter(category)
-    setLimit(PAGE_SIZE)
+  function update(changes) {
+    const next = { categorie: filter, vue: view, page, ...changes }
+    const entries = Object.entries(next).filter(([name, value]) => value !== DEFAULTS[name])
+    setParams(Object.fromEntries(entries), { replace: true, state: { keepScroll: true } })
   }
 
   return (
@@ -157,7 +110,7 @@ function Projects() {
                 key={category}
                 type="button"
                 aria-pressed={filter === category}
-                onClick={() => pickFilter(category)}
+                onClick={() => update({ categorie: category, page: 1 })}
               >
                 {category}
               </button>
@@ -167,8 +120,8 @@ function Projects() {
             <button
               type="button"
               aria-label="Vue en grille"
-              aria-pressed={view === 'grid'}
-              onClick={() => setView('grid')}
+              aria-pressed={view === 'grille'}
+              onClick={() => update({ vue: 'grille', page: 1 })}
             >
               <svg
                 width="18"
@@ -188,8 +141,8 @@ function Projects() {
             <button
               type="button"
               aria-label="Vue en liste"
-              aria-pressed={view === 'list'}
-              onClick={() => setView('list')}
+              aria-pressed={view === 'liste'}
+              onClick={() => update({ vue: 'liste', page: 1 })}
             >
               <svg
                 width="18"
@@ -208,44 +161,33 @@ function Projects() {
         </div>
       </div>
 
-      {featured.length > 0 && (
+      {view === 'grille' ? (
         <div className="featured">
-          {featured.map((project) => (
-            <FeaturedCard key={project.number} project={project} />
-          ))}
-        </div>
-      )}
-
-      {showFeatured && <MimosyDetail />}
-      {showFeatured && <ClinicDetail />}
-
-      {view === 'grid' ? (
-        <div className="projects-grid">
           {shown.map((project) => (
-            <ProjectCard key={project.number} project={project} />
+            <FeaturedCard key={project.slug} project={project} />
           ))}
         </div>
       ) : (
         <div className="projects-list surface">
           {shown.map((project) => (
-            <ProjectRow key={project.number} project={project} />
+            <ProjectRow key={project.slug} project={project} />
           ))}
         </div>
       )}
 
       <div className="projects-foot">
-        <p>
-          {shownCount} sur {filtered.length} {filtered.length > 1 ? 'projets affichés' : 'projet affiché'}
-        </p>
-        {others.length > limit && (
-          <button
-            type="button"
-            className="projects-more surface btn"
-            onClick={() => setLimit(limit + PAGE_SIZE)}
-          >
-            Afficher plus de projets
-          </button>
+        {pageCount > 1 && (
+          <Pagination
+            page={page}
+            pageCount={pageCount}
+            onChange={(number) => update({ page: number })}
+          />
         )}
+        <p>
+          {pageCount > 1
+            ? `Projets ${first + 1} à ${first + shown.length} sur ${filtered.length}`
+            : `${filtered.length} ${filtered.length > 1 ? 'projets' : 'projet'}`}
+        </p>
       </div>
     </section>
   )

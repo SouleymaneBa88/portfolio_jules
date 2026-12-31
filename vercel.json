@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/projets/:slug", "destination": "/index.html" }]
+}
