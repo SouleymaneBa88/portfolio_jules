@@ -2,6 +2,8 @@
 
 Mon portfolio de développeur full stack et IA : parcours, compétences, projets et le Griot, un assistant qui répond aux questions sur mon travail.
 
+Site : https://souleymaneba-kora.vercel.app
+
 ## Technologies
 
 - React 19 et Vite
@@ -35,7 +37,7 @@ Sans clé, le site fonctionne et le Griot donne des réponses écrites d'avance 
 
 ## Mise en ligne
 
-Le projet se déploie sur Vercel. La variable d'environnement `GEMINI_API_KEY` est nécessaire pour activer le Griot.
+Chaque envoi sur `main` met le site à jour sur Vercel. La variable d'environnement `GEMINI_API_KEY` est nécessaire pour activer le Griot.
 
 ## Contact
 
