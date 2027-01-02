@@ -65,6 +65,10 @@
   font-size: 17px;
   line-height: 1.5;
 }
+.project-band {
+  margin-bottom: 24px;
+  color: var(--acc);
+}
 .project-cover {
   display: block;
   width: 100%;

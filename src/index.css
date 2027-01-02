@@ -133,14 +133,6 @@ img.picture-slot {
   border-color: var(--acc);
   color: var(--acc);
 }
-.tilt {
-  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.7s;
-}
-.tilt:hover {
-  transform: perspective(1100px) rotateX(3deg) rotateY(-4deg) translateY(-8px);
-  box-shadow: var(--shadow);
-}
-
 /* Animations partagées */
 .dot {
   flex-shrink: 0;
@@ -164,6 +156,10 @@ img.picture-slot {
   50% {
     transform: scaleY(0.5);
   }
+}
+
+.home-frieze .band:nth-child(2) {
+  color: var(--acc);
 }
 
 @media (max-width: 640px) {

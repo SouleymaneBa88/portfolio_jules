@@ -1,4 +1,5 @@
 import { Link, useSearchParams } from 'react-router'
+import Band from './Band'
 import { categories, projects } from '../data/projects'
 import './Projects.css'
 
@@ -7,12 +8,13 @@ const DEFAULTS = { categorie: 'Tous', vue: 'grille', page: 1 }
 
 function FeaturedCard({ project }) {
   return (
-    <Link to={`/projets/${project.slug}`} className="featured-card tilt">
+    <Link to={`/projets/${project.slug}`} className="featured-card">
       <img
         className="featured-picture"
         src={project.image}
         alt={`Capture d’écran de ${project.title}`}
       />
+      <Band text={project.title.slice(0, 2)} className="featured-band" />
       <div className="featured-caption surface">
         <div>
           <h3>{project.title}</h3>

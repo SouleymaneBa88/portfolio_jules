@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import Hero from '../components/Hero'
-import Marquee from '../components/Marquee'
+import Band from '../components/Band'
 import About from '../components/About'
 import Skills from '../components/Skills'
 import Projects from '../components/Projects'
@@ -14,7 +14,7 @@ function Home() {
   return (
     <>
       <Hero />
-      <Marquee />
+      <Band text="BA" cell={5} className="bands-scroll home-frieze" />
       <About />
       <Skills />
       <Projects />

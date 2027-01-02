@@ -24,16 +24,6 @@ export const socials = [
   { label: 'GitHub', url: 'https://github.com/SouleymaneBa88' },
 ]
 
-export const keywords = [
-  'React',
-  'React Native',
-  'Vue.js',
-  'Django',
-  'FastAPI',
-  'PostgreSQL',
-  'Intelligence artificielle',
-]
-
 export const journey = [
   {
     date: '2023',

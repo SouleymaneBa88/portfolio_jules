@@ -56,16 +56,32 @@ img.about-photo {
 }
 .journey-line {
   position: absolute;
-  top: 12px;
-  bottom: 12px;
-  left: 15px;
-  width: 2px;
-  background: var(--line);
+  top: 0;
+  bottom: 0;
+  left: 4px;
+  color: var(--line-strong);
 }
 .journey-progress {
-  bottom: auto;
-  height: 72%;
-  background: var(--acc);
+  color: var(--acc);
+}
+/* La bande se tisse pendant la lecture du parcours. */
+@supports (animation-timeline: view()) {
+  .journey {
+    view-timeline: --journey;
+  }
+  .journey-progress {
+    animation: weave-down linear both;
+    animation-timeline: --journey;
+    animation-range: cover 20% cover 75%;
+  }
+}
+@keyframes weave-down {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
 }
 .journey-list {
   margin: 0;
@@ -78,22 +94,21 @@ img.about-photo {
 .step {
   position: relative;
 }
+/* Losange posé sur la bande */
 .step-dot {
   position: absolute;
-  top: 30px;
-  left: -48px;
-  width: 14px;
-  height: 14px;
-  border: 2px solid var(--acc);
-  border-radius: 50%;
-  background: var(--bg);
-}
-.step-current .step-dot {
   top: 28px;
   left: -50px;
-  width: 18px;
-  height: 18px;
-  border: 0;
+  width: 20px;
+  height: 20px;
+  box-sizing: border-box;
+  border: 3px solid var(--acc);
+  background: var(--bg);
+  outline: 5px solid var(--bg);
+  transform: rotate(45deg);
+  transition: background-color 0.6s, outline-color 0.6s;
+}
+.step-current .step-dot {
   background: var(--acc);
 }
 .step-card {
@@ -153,16 +168,15 @@ img.about-photo {
     font-size: 42px;
   }
   .journey {
-    padding-left: 32px;
+    padding-left: 44px;
   }
   .journey-line {
-    left: 7px;
+    left: 0;
   }
   .step-dot {
-    left: -33px;
-  }
-  .step-current .step-dot {
-    left: -33px;
+    left: -41px;
+    width: 18px;
+    height: 18px;
   }
   .step-card {
     padding: 22px;

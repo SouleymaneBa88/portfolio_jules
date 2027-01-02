@@ -1,0 +1,73 @@
+.cloth {
+  --pass: 0.26s;
+  --start: 0.3s;
+}
+/* Fils de chaîne tendus, visibles avant le passage de la navette. */
+.cloth-bands {
+  background: repeating-linear-gradient(
+    to right,
+    transparent 0 calc(100% / 96),
+    var(--line) calc(100% / 96) calc(100% / 48)
+  );
+}
+.cloth-band {
+  position: relative;
+  overflow: hidden;
+  color: var(--fg);
+  transition: opacity 0.3s;
+}
+.cloth-band-accent {
+  color: var(--acc);
+}
+.cloth-focus .cloth-band:not(.cloth-band-active) {
+  opacity: 0.2;
+}
+.cloth-band .band {
+  width: 100%;
+  height: auto;
+  animation: weave-right var(--pass) linear both;
+  animation-delay: calc(var(--start) + var(--i) * var(--pass));
+}
+.cloth-band:nth-child(even) .band {
+  animation-name: weave-left;
+}
+
+/* La navette porte le fil d'un bord à l'autre. */
+.cloth-shuttle {
+  position: absolute;
+  top: calc(50% - 5px);
+  left: 0;
+  width: 44px;
+  height: 10px;
+  background: var(--acc);
+  clip-path: polygon(0 50%, 25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%);
+  opacity: 0;
+  animation: shuttle var(--pass) linear;
+  animation-delay: calc(var(--start) + var(--i) * var(--pass));
+}
+.cloth-band:nth-child(even) .cloth-shuttle {
+  animation-direction: reverse;
+}
+@keyframes shuttle {
+  from {
+    left: -44px;
+    opacity: 1;
+  }
+  to {
+    left: 100%;
+    opacity: 1;
+  }
+}
+
+.cloth-threads {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.cloth-threads line {
+  stroke: var(--mute);
+  stroke-width: 0.3;
+}
+.cloth-threads .cloth-thread-last {
+  stroke: var(--acc);
+}

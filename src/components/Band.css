@@ -1,0 +1,42 @@
+.band {
+  display: block;
+}
+.bands {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.bands-vertical {
+  flex-direction: row;
+}
+
+/* Le fil passe dans un sens, puis dans l'autre. */
+@keyframes weave-right {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes weave-left {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* La bande se tisse au rythme du défilement. Sans cette fonction du
+   navigateur, elle est simplement affichée entière. */
+@supports (animation-timeline: view()) {
+  .bands-scroll .band {
+    animation: weave-right linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+  .bands-scroll .band:nth-child(even) {
+    animation-name: weave-left;
+  }
+}

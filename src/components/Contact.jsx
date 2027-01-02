@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import Band from './Band'
 import BrandLogo from './BrandLogo'
 import { contact, socials } from '../data/profile'
 import './Contact.css'
@@ -7,6 +8,7 @@ function Contact({ theme }) {
   return (
     <footer id="contact" className="contact">
       <div className="contact-panel">
+        <Band text="BA" cell={4} className="bands-scroll contact-band" />
         <div className="contact-inner">
           <p className="section-label contact-label">Contact</p>
           <h2 className="contact-title">

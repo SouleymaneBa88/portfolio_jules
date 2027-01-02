@@ -1,26 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
+import Kora from './Kora'
 import KoraIcon from './KoraIcon'
 import { fallback, greeting, questions } from '../data/griot'
 import './Griot.css'
-
-const stringHeights = [60, 90, 120, 150, 175, 200]
-
-function Kora3D({ fast }) {
-  return (
-    <div className="kora" aria-hidden="true">
-      <div className={fast ? 'kora-spin kora-fast' : 'kora-spin'}>
-        {stringHeights.map((height, i) => (
-          <span
-            key={height}
-            className="kora-string"
-            style={{ height, transform: `rotateY(${i * 60}deg) translateZ(70px)` }}
-          />
-        ))}
-        <span className="kora-base" />
-      </div>
-    </div>
-  )
-}
 
 function Message({ message }) {
   if (message.from === 'user') return <div className="message-user">{message.text}</div>
@@ -109,11 +91,11 @@ function Griot() {
       <div className="griot-inner">
         <div className="griot-panel surface">
           <div className="griot-intro">
-            <Kora3D fast={thinking} />
+            <Kora thinking={thinking} />
             <p className="section-label griot-label">Mon assistant</p>
             <h2 className="griot-title">Posez-lui vos questions.</h2>
             <p className="griot-text">
-              Le griot joue de la kora et raconte l’histoire. Celui-ci connaît mes projets, ma stack
+              Le griot joue de la kora et raconte l’histoire (touchez une corde). Celui-ci connaît mes projets, ma stack
               et ma méthode, et vous passe la main dès qu’il faut un humain.
             </p>
             <p className="griot-note">

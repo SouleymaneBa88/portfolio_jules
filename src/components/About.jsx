@@ -1,3 +1,4 @@
+import Band from './Band'
 import PictureSlot from './PictureSlot'
 import { cvUrl, journey, photos } from '../data/profile'
 import './About.css'
@@ -5,8 +6,8 @@ import './About.css'
 function JourneyStep({ step }) {
   return (
     <li className={step.current ? 'step step-current' : 'step'}>
-      <span className={step.current ? 'step-dot dot' : 'step-dot'} />
-      <div className="step-card surface tilt">
+      <span className={step.current ? 'step-dot' : 'step-dot'} />
+      <div className="step-card surface">
         <p className="step-meta">
           <span className="accent">{step.date}</span>
           <span>{step.place}</span>
@@ -51,8 +52,8 @@ function About() {
       </div>
 
       <div className="journey">
-        <span className="journey-line" aria-hidden="true" />
-        <span className="journey-line journey-progress" aria-hidden="true" />
+        <Band text="A" cell={3} vertical className="journey-line" />
+        <Band text="A" cell={3} vertical className="journey-line journey-progress" />
         <ol className="journey-list">
           {journey.map((step) => (
             <JourneyStep key={step.title} step={step} />

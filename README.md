@@ -24,7 +24,7 @@ Sans clé, le site fonctionne et le Griot donne des réponses écrites d'avance 
 |---|---|
 | `npm run dev` | Serveur de développement |
 | `npm run build` | Version de production |
-| `npm test` | Tests du Griot |
+| `npm test` | Tests du Griot et du tissage |
 | `npm run lint` | Vérification du code |
 
 ## Organisation
@@ -32,6 +32,7 @@ Sans clé, le site fonctionne et le Griot donne des réponses écrites d'avance 
 - `src/data` : textes, parcours, compétences et projets
 - `src/pages` : accueil, détail d'un projet et page introuvable
 - `src/components` : sections et éléments partagés
+- `src/lib/weave.js` : dessine les bandes tissées, un motif par lettre
 - `server/connaissances.js` : tout ce que le Griot sait
 - `server/griot.js` : consignes, filtre des questions hors sujet et appel à Gemini
 - `api/griot.js` : point d'entrée de l'API

@@ -90,6 +90,22 @@
 .featured-card:last-child:nth-child(odd) {
   flex-basis: 100%;
 }
+/* Au survol, les bandes du projet se tissent en haut de la carte. */
+.featured-band {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 14px 0;
+  background: var(--bg);
+  color: var(--acc);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.featured-card:hover .featured-band,
+.featured-card:focus-visible .featured-band {
+  clip-path: inset(0);
+}
 .featured-caption {
   position: absolute;
   left: 20px;

@@ -1,60 +1,30 @@
-import KoraIcon from './KoraIcon'
+import { useState } from 'react'
 import { Link } from 'react-router'
+import Cloth from './Cloth'
+import KoraIcon from './KoraIcon'
 import PictureSlot from './PictureSlot'
-import symbole from '../assets/favicon.svg'
 import { photos, stats } from '../data/profile'
 import './Hero.css'
 
-function Profile3D() {
-  return (
-    <div className="profile">
-      <div className="orbit orbit-large">
-        <div className="orbit-ring">
-          <span className="orbit-dot" />
-        </div>
-      </div>
-      <div className="orbit orbit-small">
-        <div className="orbit-ring" />
-      </div>
-
-      <div className="profile-card">
-        <PictureSlot className="profile-photo" src={photos.profile} label="Portrait de Souleymane BA" />
-
-        <div className="profile-caption surface">
-          <div>
-            <p className="profile-name">Souleymane BA</p>
-            <p className="profile-role">Full stack · IA · UI/UX</p>
-          </div>
-          <span className="dot" />
-        </div>
-
-        <div className="tag tag-fullstack">
-          <div className="tag-body surface float-a">⟨/⟩ Full stack</div>
-        </div>
-        <div className="tag tag-ia">
-          <div className="tag-body surface float-b">
-            <span className="tag-dot" />
-            <span>
-              IA<span className="desktop-only"> générative</span>
-            </span>
-          </div>
-        </div>
-        <div className="tag tag-design">
-          <div className="tag-body surface float-b">
-            <span>
-              UI / UX<span className="desktop-only"> design</span>
-            </span>
-          </div>
-        </div>
-        <div className="tag tag-logo">
-          <img className="tag-logo-image float-a" src={symbole} alt="" />
-        </div>
-      </div>
-    </div>
-  )
-}
+const FIRST_NAME = 'Souleymane'
+const LAST_NAME = 'BA'
 
 function Hero() {
+  // Lettre du nom et bande du tissu mises en avant ensemble.
+  const [active, setActive] = useState(null)
+
+  const renderLetters = (word, offset) =>
+    [...word].map((letter, i) => (
+      <span
+        key={i}
+        className={active === offset + i ? 'letter letter-active' : 'letter'}
+        onPointerEnter={() => setActive(offset + i)}
+        onPointerLeave={() => setActive(null)}
+      >
+        {letter}
+      </span>
+    ))
+
   return (
     <section id="top" className="hero">
       <div className="hero-content">
@@ -66,26 +36,16 @@ function Hero() {
             </span>
           </div>
 
-          <h1 className="hero-title">
-            Souleymane
-            <br />
-            <span className="accent">BA.</span>
+          <h1 className={active === null ? 'hero-title' : 'hero-title hero-title-focus'}>
+            <span className="visually-hidden">Souleymane BA</span>
+            <span aria-hidden="true">
+              {renderLetters(FIRST_NAME, 0)}
+              <br />
+              <span className="accent">{renderLetters(LAST_NAME, FIRST_NAME.length)}.</span>
+            </span>
           </h1>
 
-          <p className="hero-role">
-            Développeur
-            <span className="roll-window">
-              <span className="roll">
-                <span>full stack</span>
-                <span>IA</span>
-                <span>
-                  <span className="desktop-only">&amp; designer UI/UX</span>
-                  <span className="mobile-only">UI / UX</span>
-                </span>
-                <span>full stack</span>
-              </span>
-            </span>
-          </p>
+          <p className="hero-role">Développeur full stack, IA et UI/UX</p>
 
           <p className="hero-intro desktop-only">
             Formé au web, au mobile et à l’intelligence artificielle chez Simplon Sénégal, je conçois
@@ -117,15 +77,25 @@ function Hero() {
           </div>
         </div>
 
-        <Profile3D />
+        <div className="profile">
+          <Cloth
+            name={FIRST_NAME + LAST_NAME}
+            accentFrom={FIRST_NAME.length}
+            active={active}
+            onActivate={setActive}
+          />
+          <PictureSlot
+            className="profile-photo"
+            src={photos.profile}
+            label="Portrait de Souleymane BA"
+          />
+        </div>
       </div>
 
-      <div className="hero-scroll">
-        Faites défiler
-        <span className="hero-scroll-track">
-          <span className="hero-scroll-drop" />
-        </span>
-      </div>
+      <p className="hero-note">
+        Ce pagne est mon nom : douze bandes, une par lettre. Les motifs s’inspirent du tissage manjak
+        du Sénégal et des frises des cases du Fouta Djallon, en Guinée.
+      </p>
     </section>
   )
 }

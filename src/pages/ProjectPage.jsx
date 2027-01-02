@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Link, useParams } from 'react-router'
+import Band from '../components/Band'
 import { projects } from '../data/projects'
 import NotFound from './NotFound'
 import './ProjectPage.css'
@@ -87,6 +88,7 @@ function ProjectPage() {
         </dl>
       </div>
 
+      <Band text={project.title.slice(0, 3)} className="bands-scroll project-band" />
       <img
         className="project-cover"
         src={project.image}
